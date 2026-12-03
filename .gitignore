@@ -1,0 +1,39 @@
+# ---- 运行时数据（数据库、上传文件、向量库）----
+backend/data/
+*.db
+*.sqlite3
+
+# ---- 环境变量与密钥 ----
+.env
+.env.local
+*.key
+
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---- Node / 前端 ----
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# ---- 编辑器与系统 ----
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.jbeval/
+.DS_Store
+Thumbs.db
+
+# ---- 测试生成的样例文档（二进制，可用 samples.py 随时重新生成）----
+backend/tests/fixtures/samples/
+
+# ---- 日志 ----
+*.log

@@ -1,0 +1,116 @@
+/* 全局基础样式：组件样式由 Element Plus 提供，这里只做页面级布局与重置 */
+
+/* 主题色覆写为 DeepSeek 蓝：按钮/选中态/标签等 EP 组件统一变色 */
+:root {
+  --el-color-primary: #4d6bfe;
+  --el-color-primary-light-3: #7c92fe;
+  --el-color-primary-light-5: #a4b3fe;
+  --el-color-primary-light-7: #ccd4fe;
+  --el-color-primary-light-8: #dfe4fe;
+  --el-color-primary-light-9: #f0f2ff;
+  --el-color-primary-dark-2: #3d55cb;
+  --el-border-radius-base: 8px;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Microsoft YaHei', 'PingFang SC', system-ui, -apple-system, sans-serif;
+  /* 上浅蓝下白的柔和渐变，替代原来的纯灰底 */
+  background: linear-gradient(180deg, #f4f7fe 0%, #f7f9fc 40%, #f5f7fb 100%);
+  color: #303133;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dcdfe6;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c0c4cc;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Markdown 渲染内容样式（v-html 内容不受组件 scoped 样式约束，故放全局） */
+.md-body h1,
+.md-body h2,
+.md-body h3,
+.md-body h4 {
+  margin: 14px 0 8px;
+  color: #303133;
+}
+
+.md-body h1 {
+  font-size: 19px;
+}
+
+.md-body h2 {
+  font-size: 17px;
+}
+
+.md-body h3,
+.md-body h4 {
+  font-size: 15px;
+}
+
+.md-body p {
+  margin: 8px 0;
+  line-height: 1.7;
+}
+
+.md-body ul,
+.md-body ol {
+  margin: 8px 0;
+  padding-left: 22px;
+  line-height: 1.8;
+}
+
+.md-body code {
+  background: #f0f2f5;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 13px;
+}
+
+.md-body pre.hljs {
+  background: #f6f8fa;
+  border-radius: 6px;
+  padding: 12px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+.md-body table {
+  border-collapse: collapse;
+  margin: 10px 0;
+}
+
+.md-body th,
+.md-body td {
+  border: 1px solid #dcdfe6;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.md-body blockquote {
+  margin: 8px 0;
+  padding: 4px 12px;
+  border-left: 3px solid #dcdfe6;
+  color: #909399;
+}

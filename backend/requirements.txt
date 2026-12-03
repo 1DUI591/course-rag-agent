@@ -1,0 +1,39 @@
+# ---- Web 框架 ----
+fastapi>=0.115
+uvicorn[standard]>=0.32
+python-multipart>=0.0.9          # 文件上传（multipart 表单）必需
+
+# ---- 配置与数据校验 ----
+pydantic>=2.9
+pydantic-settings>=2.5
+
+# ---- 认证 ----
+PyJWT>=2.9                       # JWT 签发与校验
+bcrypt>=4.0                      # 密码哈希（此前只是传递依赖，改为显式声明）
+
+# ---- 数据库 ----
+sqlalchemy>=2.0.35
+
+# ---- RAG / Agent ----
+langchain>=1.0
+langchain-openai>=1.0            # ChatOpenAI / OpenAIEmbeddings，指向 DeepSeek 与硅基流动
+langchain-chroma>=1.0            # Chroma 的 LangChain 集成
+langchain-text-splitters>=1.0    # 中文递归切块器
+langgraph>=1.0
+chromadb>=1.0                    # 向量库本体
+
+# ---- 文档解析 ----
+pymupdf>=1.25                    # PDF
+python-pptx>=1.0                 # PPTX
+python-docx>=1.1                 # DOCX
+
+# ---- 韧性 ----
+tenacity>=9.0                    # DeepSeek API 调用重试
+
+# ---- 开发 ----
+pytest>=8.3
+httpx>=0.27                      # FastAPI TestClient 依赖
+ruff>=0.9                        # lint + format
+
+# ---- 可选扩展：扫描版 PDF 的 OCR（MVP 不装，需要时取消注释）----
+# rapidocr-onnxruntime>=1.3

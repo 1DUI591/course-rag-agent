@@ -1,0 +1,36 @@
+# ruff 配置：lint + format
+# 运行：.venv/Scripts/python.exe -m ruff check app tests scripts
+#       .venv/Scripts/python.exe -m ruff format app tests scripts
+
+line-length = 100          # 中文注释与长行参数较多，88 换行过碎
+target-version = "py313"
+exclude = [".venv", "data", "__pycache__"]
+
+[lint]
+select = [
+    "E",    # pycodestyle
+    "W",
+    "F",    # pyflakes
+    "I",    # import 排序
+    "UP",   # pyupgrade：用现代语法
+    "B",    # bugbear：常见陷阱（如可变默认参数）
+    "C4",   # 推导式简化
+    "SIM",  # 可简化的写法
+    "RUF",  # ruff 自有规则
+    "BLE",  # 盲捕获 except Exception
+    "ISC",  # 隐式字符串拼接
+]
+
+ignore = [
+    # 中文项目：全角标点（，：（））是正确写法，不是"歧义字符"
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[lint.per-file-ignores]
+# 测试中大量使用固定样例字符串与断言，允许长行与私有访问
+"tests/**" = ["E501"]
+# FastAPI 的依赖注入就是写在参数默认值里的（Depends / File / Query），B008 在此不适用
+"app/api/routes/**" = ["B008"]
+"app/api/deps.py" = ["B008"]
